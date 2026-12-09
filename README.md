@@ -1,6 +1,6 @@
 # SP33D ERCOT Queue Explorer
 
-An independent, open-source generation and storage queue dashboard built directly from official ERCOT GIS workbooks. Original code and design, inspired by the public concept of Matt Prusak's [ERCOTQueue](https://www.ercotqueue.com/). Not affiliated with ERCOT or ERCOTQueue; no ERCOTQueue code, dataset, branding or probability model is included.
+An independent, open-source generation and storage queue dashboard built directly from official ERCOT GIS workbooks. Original code and design. Not affiliated with ERCOT or ERCOTQueue; no ERCOTQueue code, dataset, branding or probability model is included.
 
 ## Run
 
