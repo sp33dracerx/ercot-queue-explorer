@@ -1,0 +1,82 @@
+"""Rebuild public dashboard snapshots directly from ERCOT GIS workbooks."""
+import argparse, datetime as dt, hashlib, io, json, re
+from pathlib import Path
+import httpx
+import openpyxl
+CATALOG='https://www.ercot.com/misapp/servlets/IceDocListJsonWS?reportTypeId=15933'
+SOURCE='https://www.ercot.com/mp/data-products/data-product-details?id=PG7-200-ER'
+
+def scalar(v):
+    if isinstance(v,(dt.datetime,dt.date)):
+        return v.date().isoformat() if isinstance(v,dt.datetime) else v.isoformat()
+    return v.strip() if isinstance(v,str) else v
+
+def milestone(v):
+    # Legacy 1900 placeholders mean no actual date is known.
+    if isinstance(v,(dt.datetime,dt.date)): return v.year>1900
+    return False
+
+def parse(content):
+    w=openpyxl.load_workbook(io.BytesIO(content),data_only=True,read_only=True)
+    s=w['Project Details - Large Gen']; rows=iter(s.values)
+    for h in rows:
+        if h[0]=='INR' and 'Capacity (MW)' in h: break
+    else: raise ValueError('Expected GIS header missing; schema needs review')
+    cols={str(v).strip():i for i,v in enumerate(h) if v is not None}
+    required=['INR','Project Name','County','Capacity (MW)','Fuel','Technology','IA Signed','FIS Approved','Construction Start','Approved for Synchronization']
+    if any(k not in cols for k in required): raise ValueError('Missing required GIS columns')
+    out=[]; seen=set()
+    for n,row in enumerate(rows,1):
+        g=lambda k: row[cols[k]] if k in cols and cols[k]<len(row) else None
+        ident=g('INR')
+        if not isinstance(ident,str) or not re.fullmatch(r'\d{2}INR\d+',ident.strip()): continue
+        ident=ident.strip()
+        if ident in seen: raise ValueError(f'Duplicate INR: {ident}; review workbook before publication')
+        seen.add(ident)
+        mw=g('Capacity (MW)')
+        if not isinstance(mw,(int,float)): raise ValueError(f'Non-numeric capacity: {ident}')
+        stage=('Synchronization approved' if milestone(g('Approved for Synchronization')) else
+               'Construction reported' if milestone(g('Construction Start')) else
+               'IA + FIS dates reported' if milestone(g('IA Signed')) and milestone(g('FIS Approved')) else
+               'IA date reported' if milestone(g('IA Signed')) else 'No IA date reported')
+        fuel={'SOL':'Solar','WIN':'Wind','GAS':'Gas','NUC':'Nuclear','WAT':'Hydro','OIL':'Oil','COA':'Coal'}.get(g('Fuel'),str(g('Fuel') or 'Unknown'))
+        if g('Technology')=='BA':fuel='Battery'
+        out.append({'id':ident,'name':scalar(g('Project Name')),'developer':scalar(g('Interconnecting Entity')),
+                    'county':scalar(g('County')),'zone':scalar(g('CDR Reporting Zone')),'fuel':fuel,
+                    'mw':mw,'cod':scalar(g('Projected COD')),'stage':stage,
+                    'milestones':{k:scalar(g(k)) for k in required[6:]},'source_sheet':s.title})
+    if not out: raise ValueError('No valid records; refusing empty snapshot')
+    return out
+
+def changes(old,new):
+    a={p['id']:p for p in old};b={p['id']:p for p in new}
+    return {'added':sorted(b.keys()-a.keys()),'absent':sorted(a.keys()-b.keys()),
+            'changed':[{'id':k,'fields':{f:{'before':a[k].get(f),'after':b[k].get(f)} for f in ['name','developer','county','fuel','mw','cod','stage','milestones'] if a[k].get(f)!=b[k].get(f)}} for k in sorted(a.keys()&b.keys()) if a[k]!=b[k]]}
+
+def fetch(c,url):
+    r=c.get(url);r.raise_for_status()
+    if len(r.content)>25_000_000:raise ValueError('Response too large')
+    return r.content
+
+def main():
+    p=argparse.ArgumentParser();p.add_argument('--output',default='data');args=p.parse_args()
+    output=Path(args.output);output.mkdir(parents=True,exist_ok=True)
+    with httpx.Client(timeout=40,follow_redirects=False) as c:
+        catalog=json.loads(fetch(c,CATALOG))['ListDocsByRptTypeRes']['DocumentList']
+        docs=[x['Document'] for x in catalog if re.fullmatch(r'GIS_Report_[A-Za-z]+_?\d{4}',x['Document'].get('FriendlyName',''))]
+        docs.sort(key=lambda d:d['PublishDate'],reverse=True)
+        snapshots=[]
+        for d in docs[:2]:
+            ident=d['DocID']
+            if not str(ident).isdigit(): raise ValueError('Invalid document identifier')
+            url=f'https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId={ident}'
+            content=fetch(c,url); projects=parse(content)
+            snapshots.append({'report':d['FriendlyName'],'published':d['PublishDate'],'source_url':url,
+                'sha256':hashlib.sha256(content).hexdigest(),'projects':projects})
+    if len(snapshots)!=2:raise ValueError('Need two GIS snapshots for comparison')
+    result={'generated_at':dt.datetime.now(dt.timezone.utc).isoformat(),'source_catalog':SOURCE,
+      'population':'Large Gen sheet only; signed MW including zero and negative adjustments. Small Gen excluded.',
+      'current':snapshots[0],'previous':snapshots[1],'changes':changes(snapshots[1]['projects'],snapshots[0]['projects'])}
+    temp=output/'queue.tmp';temp.write_text(json.dumps(result,ensure_ascii=False,indent=2));temp.replace(output/'queue.json')
+    print(f"Validated {len(snapshots[0]['projects'])} records; {sum(p['mw'] for p in snapshots[0]['projects']):,.2f} signed MW")
+if __name__=='__main__':main()
