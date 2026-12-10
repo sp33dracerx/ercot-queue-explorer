@@ -1,5 +1,6 @@
 """Rebuild public dashboard snapshots directly from ERCOT GIS workbooks."""
 import argparse, datetime as dt, hashlib, io, json, re
+import math
 from pathlib import Path
 import httpx
 import openpyxl
@@ -34,7 +35,7 @@ def parse(content):
         if ident in seen: raise ValueError(f'Duplicate INR: {ident}; review workbook before publication')
         seen.add(ident)
         mw=g('Capacity (MW)')
-        if not isinstance(mw,(int,float)): raise ValueError(f'Non-numeric capacity: {ident}')
+        if isinstance(mw,bool) or not isinstance(mw,(int,float)) or not math.isfinite(mw): raise ValueError(f'Non-numeric capacity: {ident}')
         stage=('Synchronization approved' if milestone(g('Approved for Synchronization')) else
                'Construction reported' if milestone(g('Construction Start')) else
                'IA + FIS dates reported' if milestone(g('IA Signed')) and milestone(g('FIS Approved')) else
@@ -58,13 +59,59 @@ def fetch(c,url):
     if len(r.content)>25_000_000:raise ValueError('Response too large')
     return r.content
 
+def select_reports(catalog):
+    """Choose latest public revision for each of the two newest report months."""
+    months = {}
+    for item in catalog:
+        d = item.get('Document', {})
+        match = re.fullmatch(r'GIS_Report_([A-Za-z]+)_?(\d{4})', d.get('FriendlyName', ''))
+        if not match or d.get('SecurityStatus') != 'P':
+            continue
+        try:
+            period = dt.datetime.strptime(match[1] + ' ' + match[2], '%B %Y')
+        except ValueError:
+            period = dt.datetime.strptime(match[1] + ' ' + match[2], '%b %Y')
+        month = period.strftime('%Y-%m')
+        if month not in months or d['PublishDate'] > months[month]['PublishDate']:
+            months[month] = d
+    if len(months) < 2:
+        raise ValueError('Need two distinct public GIS report months')
+    return [months[k] for k in sorted(months, reverse=True)[:2]]
+
+
+def persist_result(output, result):
+    """Retain old/current source snapshots and suppress fetch-time-only writes."""
+    destination = output / 'queue.json'
+    old = json.loads(destination.read_text()) if destination.exists() else None
+    snapshots = [result['current'], result['previous']]
+    if old:
+        snapshots.extend([old['current'], old['previous']])
+    # Content-addressed names preserve revised workbooks as separate evidence.
+    archive = output / 'history'
+    archive.mkdir(parents=True, exist_ok=True)
+    for snapshot in snapshots:
+        digest = snapshot['sha256']
+        if not re.fullmatch(r'[a-f0-9]{64}', digest):
+            raise ValueError('Invalid snapshot hash')
+        target = archive / (digest + '.json')
+        if not target.exists():
+            temporary = target.with_suffix('.tmp')
+            temporary.write_text(json.dumps(snapshot, ensure_ascii=False, indent=2))
+            temporary.replace(target)
+    if old and {k:v for k,v in old.items() if k != 'generated_at'} == {k:v for k,v in result.items() if k != 'generated_at'}:
+        return False
+    temporary = output / 'queue.tmp'
+    temporary.write_text(json.dumps(result, ensure_ascii=False, indent=2))
+    temporary.replace(destination)
+    return True
+
+
 def main():
     p=argparse.ArgumentParser();p.add_argument('--output',default='data');args=p.parse_args()
     output=Path(args.output);output.mkdir(parents=True,exist_ok=True)
     with httpx.Client(timeout=40,follow_redirects=False) as c:
         catalog=json.loads(fetch(c,CATALOG))['ListDocsByRptTypeRes']['DocumentList']
-        docs=[x['Document'] for x in catalog if re.fullmatch(r'GIS_Report_[A-Za-z]+_?\d{4}',x['Document'].get('FriendlyName',''))]
-        docs.sort(key=lambda d:d['PublishDate'],reverse=True)
+        docs=select_reports(catalog)
         snapshots=[]
         for d in docs[:2]:
             ident=d['DocID']
@@ -77,6 +124,7 @@ def main():
     result={'generated_at':dt.datetime.now(dt.timezone.utc).isoformat(),'source_catalog':SOURCE,
       'population':'Large Gen sheet only; signed MW including zero and negative adjustments. Small Gen excluded.',
       'current':snapshots[0],'previous':snapshots[1],'changes':changes(snapshots[1]['projects'],snapshots[0]['projects'])}
-    temp=output/'queue.tmp';temp.write_text(json.dumps(result,ensure_ascii=False,indent=2));temp.replace(output/'queue.json')
+    changed = persist_result(output, result)
+    print('Snapshot updated' if changed else 'No substantive snapshot change')
     print(f"Validated {len(snapshots[0]['projects'])} records; {sum(p['mw'] for p in snapshots[0]['projects']):,.2f} signed MW")
 if __name__=='__main__':main()

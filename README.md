@@ -1,6 +1,6 @@
 # SP33D ERCOT Queue Explorer
 
-An independent, open-source generation and storage queue dashboard built directly from official ERCOT GIS workbooks. Original code and design. Not affiliated with ERCOT or ERCOTQueue; no ERCOTQueue code, dataset, branding or probability model is included.
+An independent, open-source generation and storage queue dashboard built directly from official ERCOT GIS workbooks. Original code and design. Not affiliated with ERCOT. No third-party dashboard code, datasets or probability models are included.
 
 ## Run
 
@@ -33,7 +33,7 @@ Open http://localhost:8080. The included official-source snapshot works without 
 python refresh.py
 ```
 
-This discovers the two most recently published GIS workbooks from ERCOT's public report catalog (report type 15933), downloads them directly, validates expected columns and unique INR identifiers, and atomically replaces data/queue.json. It excludes co-located battery and interconnection-cost reports that share the catalog. Failures leave the existing snapshot intact. A refresh is on demand, not a scheduled job. Review schema changes before publishing new snapshots.
+This discovers the latest public GIS revision for each of the two newest report months from ERCOT's public report catalog (report type 15933), downloads them directly, validates expected columns and unique INR identifiers, and atomically replaces data/queue.json. It excludes co-located battery and interconnection-cost reports that share the catalog. Failures leave the existing snapshot intact. Before replacement, existing and incoming current/previous snapshots are preserved under `data/history/<workbook-sha256>.json`. A timestamp-only refresh leaves `data/queue.json` unchanged. A refresh is on demand, not a scheduled job. Review schema changes before publishing new snapshots.
 
 ## Methodology
 
