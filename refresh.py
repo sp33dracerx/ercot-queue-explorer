@@ -52,7 +52,7 @@ def parse(content):
 def changes(old,new):
     a={p['id']:p for p in old};b={p['id']:p for p in new}
     return {'added':sorted(b.keys()-a.keys()),'absent':sorted(a.keys()-b.keys()),
-            'changed':[{'id':k,'fields':{f:{'before':a[k].get(f),'after':b[k].get(f)} for f in ['name','developer','county','fuel','mw','cod','stage','milestones'] if a[k].get(f)!=b[k].get(f)}} for k in sorted(a.keys()&b.keys()) if a[k]!=b[k]]}
+            'changed':[{'id':k,'fields':{f:{'before':a[k].get(f),'after':b[k].get(f)} for f in sorted((a[k].keys() | b[k].keys()) - {'id'}) if a[k].get(f)!=b[k].get(f)}} for k in sorted(a.keys()&b.keys()) if a[k]!=b[k]]}
 
 def fetch(c,url):
     r=c.get(url);r.raise_for_status()
