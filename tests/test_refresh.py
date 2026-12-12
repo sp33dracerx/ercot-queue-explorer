@@ -24,6 +24,11 @@ class Tests(unittest.TestCase):
  def test_diff_absence_not_cancellation(self):
   d=changes([{'id':'a','mw':10},{'id':'b','mw':5}],[{'id':'a','mw':20},{'id':'c','mw':8}])
   self.assertEqual(d['added'],['c']);self.assertEqual(d['absent'],['b']);self.assertEqual(d['changed'][0]['fields']['mw'],{'before':10,'after':20})
+ def test_zone_and_source_changes_have_details(self):
+  old={'id':'26INR0001','zone':'WEST','source_sheet':'Large Gen','mw':10}
+  for key,value in [('zone','NORTH'),('source_sheet','Revised sheet')]:
+   new={**old,key:value};result=changes([old],[new])
+   self.assertEqual(result['changed'][0]['fields'],{key:{'before':old[key],'after':value}})
  def test_live_snapshot_reconciliation(self):
   d=json.loads((Path(__file__).resolve().parents[1]/'data/queue.json').read_text())
   for snapshot in [d['current'],d['previous']]:
