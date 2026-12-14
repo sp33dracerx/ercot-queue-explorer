@@ -1,3 +1,40 @@
+# Maintenance checkpoint: 2026-12-14
+
+## Verified correction and acceptance
+
+Fresh GitHub bases: Queue Explorer `379fbe0ed484a437650724bdf0e411f8571a7768`; MCP `15167a5fdc49d9349953837f7b9842358a1c370e`. Read both AGENTS.md files and repository handoffs, plus the prior durable private checkpoint. Recent issue searches found no issues updated since December 13.
+
+Revalidated the pending derived-data correction from December 13. Published queue.json still omitted zone SOUTH -> NORTH for INR 30INR0111, alongside the recorded county change. Current generator code already reports the field, but the published artifact had not been regenerated. Today's official refresh again reproduced the correction. Current/previous source snapshot objects and all history files are unchanged: this is a repaired derived comparison, not a newly reported project, report month or capacity outcome.
+
+Acceptance: saved changes must exactly equal recomputation from embedded source snapshots. Added a regression assertion to enforce that. Fourteen Queue Python tests passed, including unique-INR, signed/zero/negative MW, legacy-date, milestone, monthly revision/history and artifact reconciliation checks. JavaScript syntax and local render regression passed; this does not establish hosted-browser compatibility. MCP's 23 unit tests and actual ten-tool stdio smoke passed. No new capability or dependency added.
+
+## Source freshness and provenance
+
+Installed existing pinned requirements before checks. Both refresh scripts completed successfully. November/October GIS workbooks remain the returned two latest report months; November contains 1,745 Large Gen records and 449,262.12 signed MW. Small Gen remains excluded. Absence is not cancellation; synchronization approval is not commercial operation; projected COD remains a projection. Prior source hashes, publication dates and history remain intact.
+
+EMIL: 425 public-audience entries from 5916 source records; raw index SHA-256 `c817a8d2978058f8dbe768114b2461d2cce9a729247d3ba629995f7f4437df2f` unchanged. Eleven allowlisted dashboard JSON reads succeeded. The excluded locational-map endpoint still returned HTTP 404. Only routine check times and payload sizes varied, so existing catalog/dashboard ledger files were retained; current checks were saved privately.
+
+Real MCP upstream price check passed: document 1310364110, publication `2026-12-14T08:32:01-06:00`, retrieval `2026-12-14T14:44:44.093023+00:00`, 1155 rows validated and five returned. SHA-256 `951b7cdb655eb6d0f72948ff8353a42a7bb99ca8e8f4df2dd24d9f6f5d773ae7`. Source strings, delivery fields and signed prices remain unchanged; fetch/publication time does not establish delivery time. This is live evidence for one public file, not all ERCOT datasets.
+
+Official sources:
+- https://www.ercot.com/misapp/servlets/IceDocListJsonWS?reportTypeId=15933
+- https://www.ercot.com/mp/data-products/data-product-details?id=PG7-200-ER
+- https://www.ercot.com/misapp/servlets/IceDocListJsonWS?reportTypeId=12301
+- https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1310364110
+- https://www.ercot.com/api/1/services/read/common/all-emil-items-search.json
+
+ERCOT retains applicable data rights and access/use terms; code licensing does not license upstream data. No restricted data, new accounts or paid access used. API credentials were absent; authenticated calls/token renewal remain unverified. External regulatory/plant/weather sources remain guides. Hosting/browser UI QA remains unverified. No personal credits added/restored; third-party legal attribution preserved. Historical identities remain in Git history; no history rewrite or account identity change performed.
+
+## Dependency graph, lessons and exact next task
+
+Official source -> saved source snapshots/history -> generator -> published derived data -> Changes view. A fixed generator does not prove the published artifact has been regenerated. Reconcile the stored artifact directly, and preserve source snapshots before revising a derived view. Keep source/data changes distinct from fetch-time churn.
+
+GitHub connector again returned write 403 and CLI has no authenticated host. Existing signed-in browser upload is available this run. Verify uploaded files and remote head before reporting shipment; do not assume unattended publication access will persist.
+
+Next: fetch fresh heads/instructions, install existing requirements, run both refreshes, artifact reconciliation, both Python suites, local UI check and real MCP smoke. Retain prior snapshots on monthly/revision rollover. Run a bounded live price check and preserve source timestamps/hashes. Prioritize demonstrated bugs; add at most one independently justified adapter. Never restore removed personal references.
+
+---
+
 # Maintenance checkpoint: 2026-12-12
 
 ## Acceptance and demonstrated failures
