@@ -29,6 +29,9 @@ class Tests(unittest.TestCase):
   for key,value in [('zone','NORTH'),('source_sheet','Revised sheet')]:
    new={**old,key:value};result=changes([old],[new])
    self.assertEqual(result['changed'][0]['fields'],{key:{'before':old[key],'after':value}})
+ def test_snapshot_diff_matches_source_snapshots(self):
+  d=json.loads((Path(__file__).resolve().parents[1]/'data/queue.json').read_text())
+  self.assertEqual(d['changes'],changes(d['previous']['projects'],d['current']['projects']))
  def test_live_snapshot_reconciliation(self):
   d=json.loads((Path(__file__).resolve().parents[1]/'data/queue.json').read_text())
   for snapshot in [d['current'],d['previous']]:
