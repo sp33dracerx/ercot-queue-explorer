@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T03:40:04.017593+00:00",
+  "generated_at": "2026-12-14T14:44:26.919554+00:00",
   "source_catalog": "https://www.ercot.com/mp/data-products/data-product-details?id=PG7-200-ER",
   "population": "Large Gen sheet only; signed MW including zero and negative adjustments. Small Gen excluded.",
   "current": {
@@ -64153,6 +64153,10 @@
           "county": {
             "before": "Burleson",
             "after": "Brazos"
+          },
+          "zone": {
+            "before": "SOUTH",
+            "after": "NORTH"
           }
         }
       }
