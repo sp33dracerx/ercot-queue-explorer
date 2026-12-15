@@ -55,9 +55,15 @@ def changes(old,new):
             'changed':[{'id':k,'fields':{f:{'before':a[k].get(f),'after':b[k].get(f)} for f in sorted((a[k].keys() | b[k].keys()) - {'id'}) if a[k].get(f)!=b[k].get(f)}} for k in sorted(a.keys()&b.keys()) if a[k]!=b[k]]}
 
 def fetch(c,url):
-    r=c.get(url);r.raise_for_status()
-    if len(r.content)>25_000_000:raise ValueError('Response too large')
-    return r.content
+    # Enforce the cap during decoded streaming, before buffering the full body.
+    with c.stream('GET',url) as r:
+        r.raise_for_status()
+        content=bytearray()
+        for chunk in r.iter_bytes():
+            if len(content)+len(chunk)>25_000_000:
+                raise ValueError('Response too large')
+            content.extend(chunk)
+        return bytes(content)
 
 def select_reports(catalog):
     """Choose latest public revision for each of the two newest report months."""

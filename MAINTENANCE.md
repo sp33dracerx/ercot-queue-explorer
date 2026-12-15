@@ -1,3 +1,38 @@
+# Maintenance checkpoint: 2026-12-15
+
+## Acceptance, demonstrated failure and repair
+
+Fresh authoritative bases: Queue Explorer `0c354a1f0507be804a5888c595a96d29d70a3a1b`; MCP `15167a5fdc49d9349953837f7b9842358a1c370e`. Read both repository instructions/handoffs and the prior private checkpoint. No recent issues were returned. No new capability or dependency added.
+
+A new regression reproduced that fetch() consumed an entire oversized HTTP response before checking its 25,000,000-byte cap. The test consumed three chunks instead of stopping at two. Downloading now streams decoded bytes, checks before extending the buffer, and closes the response on rejection. Exact source bytes and HTTP failures remain unchanged. This limits buffered downloads; it does not bound XLSX decompression or total parser memory. Acceptance: stop consuming the oversized stream, preserve successful source bytes, refresh real sources and pass all relevant checks.
+
+Sixteen Queue Python tests passed, including the two new streaming/status tests and source reconciliation, unique INR, signed MW, 1900 placeholders, milestone distinctions and history retention. JavaScript syntax and local Changes rendering checks passed. Both refreshes completed, including a second real GIS refresh through the modified downloader: no substantive snapshot change. November/October sources and all history files remain unchanged; current Large Gen population is 1,745 rows and 449,262.12 signed MW. Small Gen excluded. Absence is not cancellation; synchronization approval is not commercial operation; projected COD remains a projection.
+
+MCP: 23 unit tests and actual ten-tool stdio initialize/discovery/status/error smoke passed. Separate real stdio upstream price retrieval validated all 1,155 rows and returned five: DocID 1310777098, published 2026-12-15T08:32:02-06:00, retrieved 2026-12-15T14:37:31.739100+00:00. ZIP SHA-256 `2561fdba56c6f8620889987d46fa6e5ff622c2fd3378b466289c78f0e5305ec6`. Raw strings, signed prices and delivery/DST fields are preserved. Publication/retrieval time is not delivery time. Mocked tests are not upstream validation.
+
+## Freshness, sources and terms
+
+EMIL index remains 5,916 records, 425 public-audience entries retained, SHA-256 `c817a8d2978058f8dbe768114b2461d2cce9a729247d3ba629995f7f4437df2f`. Eleven allowlisted dashboard JSON reads succeeded; excluded locational-map endpoint remains 404. Refresh ledger changes are only check times/byte counts, so no timestamp-only catalog/ledger churn is published. Current raw verification and price provenance are retained privately. Public-audience and Public classification gates remain intact.
+
+- https://www.ercot.com/api/1/services/read/common/all-emil-items-search.json
+- https://www.ercot.com/misapp/servlets/IceDocListJsonWS?reportTypeId=15933
+- https://www.ercot.com/mp/data-products/data-product-details?id=PG7-200-ER
+- https://www.ercot.com/mp/data-products/data-product-details?id=NP6-905-CD
+- https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1310777098
+- https://developer.ercot.com/applications/pubapi/relnotes/
+
+ERCOT retains applicable upstream rights/use terms; code licensing grants no additional data rights. No restricted collection or account creation. Credentials absent; authenticated API calls/renewal remain unverified. Primary-source research identified no need to expand format coverage before repairing this demonstrated downloader failure. Regulatory/plant/weather sources remain guides. No unnecessary personal references found in current project prose; legally required attribution preserved. Historical identity exposure remains in Git history; no history rewrite or account identity change.
+
+## Graph, learning and exact next task
+
+Public catalog/security gate -> bounded download -> workbook parsing -> retained source snapshots -> derived comparison -> UI. A size check after a buffered GET does not bound consumption; test how many source chunks are read, not only whether an error eventually appears. Installed existing pinned requirements; no dependency changes. MCP SDK emits a settings annotation warning but both actual protocol checks succeed.
+
+Connector write returned 403 and CLI has no authenticated host. Signed-in browser upload is available; verify remote heads and file bytes after publication before claiming shipment. No review requirement found for this passing isolated fix. Hosted/browser UI QA remains unverified.
+
+Next: fetch current heads/instructions, run both refreshes and relevant full suites plus real MCP smoke, retain prior snapshots on rollover. Assess XLSX expansion limits against observed workbook metadata before changing parser behavior; the present download cap is not evidence of archive safety. Attempt authenticated checks only with authorized credentials. Never restore removed personal references.
+
+---
+
 # Maintenance checkpoint: 2026-12-14
 
 ## Verified correction and acceptance

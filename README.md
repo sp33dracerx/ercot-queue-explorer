@@ -56,8 +56,12 @@ Run the tests and `node --check app.js` before a pull request. Preserve signed-M
 
 ## Verification
 
-The initial November 2026 snapshot contains 1,745 Large Gen records and 449,262.12 signed MW. The prior snapshot is October 2026. Six tests cover legacy dates, net adjustments, status priority, duplicate rejection, missing schema, snapshot diffs and capacity reconciliation. Detailed browser verification is reported separately; tests do not establish project completion.
+The initial November 2026 snapshot contains 1,745 Large Gen records and 449,262.12 signed MW. The prior snapshot is October 2026. Regression tests cover legacy dates, net adjustments, status priority, duplicate rejection, missing schema, snapshot diffs and capacity reconciliation. Detailed browser verification is reported separately; tests do not establish project completion.
 
 ## Change-view regression checks
 
 Run `python -m unittest discover -s tests -v`, `node --check app.js`, and `node tests/test_changes_ui.js`. The JavaScript regression harness exercises rendering with a small local DOM fixture; it is not hosted-browser QA. Changes include every differing project field (including zone and source sheet). The Changes tab searches prior records even when no current record matches; absence still does not establish cancellation.
+
+## Download boundary
+
+The refresher streams decoded HTTP bodies and aborts above 25,000,000 bytes before buffering the rest. HTTP errors remain explicit and failed downloads leave the published snapshot intact. This is a download cap, not an XLSX decompression or parser-memory limit. Tests use a simulated oversized stream; the unchanged official workbooks were also refreshed successfully through this path.
