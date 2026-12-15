@@ -1,11 +1,52 @@
 """Rebuild public dashboard snapshots directly from ERCOT GIS workbooks."""
 import argparse, datetime as dt, hashlib, io, json, re
 import math
+import zipfile
 from pathlib import Path
 import httpx
 import openpyxl
 CATALOG='https://www.ercot.com/misapp/servlets/IceDocListJsonWS?reportTypeId=15933'
 SOURCE='https://www.ercot.com/mp/data-products/data-product-details?id=PG7-200-ER'
+
+# Admission limits calibrated against the public October/November 2026 GIS
+# workbooks (60/61 members, under 2.7 MB expanded). These are not a sandbox
+# or a bound on XML object memory/CPU. Fail explicitly when a source grows.
+XLSX_MAX_COMPRESSED_BYTES = 25_000_000
+XLSX_MAX_MEMBERS = 512
+XLSX_MAX_MEMBER_BYTES = 32_000_000
+XLSX_MAX_EXPANDED_BYTES = 64_000_000
+
+def validate_xlsx(content):
+    """Check ZIP central-directory admission limits before openpyxl reads XML."""
+    if len(content) > XLSX_MAX_COMPRESSED_BYTES:
+        raise ValueError('XLSX compressed size exceeds limit')
+    try:
+        with zipfile.ZipFile(io.BytesIO(content)) as z:
+            members = z.infolist()
+            if not members or len(members) > XLSX_MAX_MEMBERS:
+                raise ValueError('XLSX member count outside limits')
+            seen = set()
+            total = 0
+            for member in members:
+                name = member.filename
+                parts = name.rstrip('/').split('/')
+                if (not name or name.startswith('/') or '\\' in name
+                        or ':' in name or any(p in ('', '.', '..') for p in parts)):
+                    raise ValueError('Unsafe XLSX member path')
+                if name in seen:
+                    raise ValueError('XLSX duplicate member')
+                seen.add(name)
+                if member.flag_bits & 1:
+                    raise ValueError('XLSX encrypted member unsupported')
+                if member.compress_type not in (zipfile.ZIP_STORED, zipfile.ZIP_DEFLATED):
+                    raise ValueError('XLSX compression unsupported')
+                if member.file_size > XLSX_MAX_MEMBER_BYTES:
+                    raise ValueError('XLSX member size exceeds limit')
+                total += member.file_size
+                if total > XLSX_MAX_EXPANDED_BYTES:
+                    raise ValueError('XLSX expanded size exceeds limit')
+    except zipfile.BadZipFile as exc:
+        raise ValueError('Malformed XLSX archive') from exc
 
 def scalar(v):
     if isinstance(v,(dt.datetime,dt.date)):
@@ -18,6 +59,7 @@ def milestone(v):
     return False
 
 def parse(content):
+    validate_xlsx(content)
     w=openpyxl.load_workbook(io.BytesIO(content),data_only=True,read_only=True)
     s=w['Project Details - Large Gen']; rows=iter(s.values)
     for h in rows:

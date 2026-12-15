@@ -65,3 +65,19 @@ Run `python -m unittest discover -s tests -v`, `node --check app.js`, and `node 
 ## Download boundary
 
 The refresher streams decoded HTTP bodies and aborts above 25,000,000 bytes before buffering the rest. HTTP errors remain explicit and failed downloads leave the published snapshot intact. This is a download cap, not an XLSX decompression or parser-memory limit. Tests use a simulated oversized stream; the unchanged official workbooks were also refreshed successfully through this path.
+
+### Workbook admission limits
+
+The refresher checks XLSX ZIP metadata before openpyxl parses XML: at most
+25,000,000 compressed bytes, 512 members, 32,000,000 declared expanded bytes per
+member and 64,000,000 in total. Only unencrypted stored/deflated members with
+unique safe paths are admitted. Oversized, malformed or unsupported archives
+fail explicitly, leaving published snapshots unchanged. No files are extracted.
+
+These conservative admission limits allow substantial growth above the official
+October/November 2026 workbooks (60/61 members and under 2.7 MB expanded). They
+bound declared archive sizes, not total XML object memory or CPU, and are not a
+sandbox or complete validation of XLSX contents. Review changed upstream formats
+rather than silently lifting limits. Source data remains subject to ERCOT terms;
+code licensing grants no additional data rights. Tests use small synthetic
+boundaries; successful live workbook refreshes are separate integration evidence.
