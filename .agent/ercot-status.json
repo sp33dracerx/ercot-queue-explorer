@@ -1,19 +1,18 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-15T19:34:56.445352+00:00",
+  "checked_at": "2026-12-15T20:30:06.958042+00:00",
   "status": "partial",
-  "inspected_revision": "0cf30d399144a19678a86e7d835f2e4b4352a3aa",
+  "inspected_revision": "9b7b5315ead0dc674fa1f50c888d43d4f7c4c93c",
   "execution": "scheduled_engineering",
   "graph": {
     "recover": "passed",
-    "refresh_and_test": "passed",
-    "review_capability": "not applicable",
-    "publish_domain_heartbeat": "verify bytes independently after commit"
+    "source_refresh_tests_and_review_measurement": "passed",
+    "publish": "verify final heartbeat bytes independently"
   },
   "checks": [
-    "24 Python tests passed including identifiers, signed MW, placeholders, milestones, snapshot reconciliation and ZIP admission",
-    "node --check app.js and Changes rendering fixture passed; not hosted/browser QA",
-    "Real refresh.py passed with instrumented raw-byte provenance:November/October unchanged;1745 current Large Gen records and449262.12 signed MW; all history intact",
+    "24 Python tests passed:unique INR,signed MW,1900 placeholders,milestones,snapshot reconciliation and archive limits",
+    "node --check app.js and node tests/test_changes_ui.js passed;local fixture is not hosted/browser QA",
+    "Instrumented official refresh.py passed:November/October unchanged;1745 current Large Gen records,449262.12 signed MW;all histories intact",
     "git diff --check passed"
   ],
   "source_freshness": {
@@ -35,28 +34,37 @@
     "fetches": [
       {
         "source_url": "https://www.ercot.com/misapp/servlets/IceDocListJsonWS?reportTypeId=15933",
-        "fetch_started_at_utc": "2026-12-15T19:30:18.826482+00:00",
-        "retrieved_at_utc": "2026-12-15T19:30:28.480310+00:00",
+        "fetch_started_at_utc": "2026-12-15T20:27:01.563825+00:00",
+        "retrieved_at_utc": "2026-12-15T20:27:06.072104+00:00",
         "bytes": 82954,
         "sha256": "b6c34f730ce52201baae48b06079b8ce82ff75f91bb32b01fb90e769d48c16dc"
       },
       {
         "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1305373207",
-        "fetch_started_at_utc": "2026-12-15T19:30:28.483902+00:00",
-        "retrieved_at_utc": "2026-12-15T19:30:41.638900+00:00",
+        "fetch_started_at_utc": "2026-12-15T20:27:06.080531+00:00",
+        "retrieved_at_utc": "2026-12-15T20:27:06.660618+00:00",
         "bytes": 668667,
         "sha256": "1bb79a0e6b9f281cff8ac873fefc0ee03289fc592a4aabd022735e63652f37c3"
       },
       {
         "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1293955078",
-        "fetch_started_at_utc": "2026-12-15T19:30:41.890574+00:00",
-        "retrieved_at_utc": "2026-12-15T19:30:43.275303+00:00",
+        "fetch_started_at_utc": "2026-12-15T20:27:06.974028+00:00",
+        "retrieved_at_utc": "2026-12-15T20:27:08.302651+00:00",
         "bytes": 669942,
         "sha256": "d0b05cb6ed7420bdbc7cf45eef6e141e7238a7ef509ea1cb311a9a72a05b4cbf"
       }
     ],
     "population": "Large Gen sheet only; signed MW including zero and negative adjustments. Small Gen excluded.",
-    "interpretation": "Absence is not cancellation; synchronization approval is not operation; projected COD is not outcome."
+    "interpretation": "Absence is not cancellation;synchronization approval is not operation;projected COD remains projected."
+  },
+  "github_actions": {
+    "workflow_run": "https://github.com/sp33dracerx/ercot-queue-explorer/actions/runs/49623645853",
+    "checked_at": "2026-12-15T19:09:24.739047+00:00",
+    "inspected_revision": "862e5544f300a6501bcf9be2748fb0f2631f14bb",
+    "reported_status": "partial",
+    "behavior_results": "passed; no newer run returned",
+    "harness_pin": "183a5548be3ff19f653e51836e722d5423067700",
+    "note": "Existing deployed workflow and runtime state inspected separately; no new workflow run claimed. Engineering does not edit runtime-status.json."
   },
   "evidence": {
     "instructions": [
@@ -64,39 +72,27 @@
       "MAINTENANCE.md",
       "infrastructure-toolkit/.agent/README.md"
     ],
-    "open_issues_before_PR": 0,
-    "dependencies": "No dependency changes",
-    "prior_domain_revision": "0cf30d399144a19678a86e7d835f2e4b4352a3aa"
-  },
-  "github_actions": {
-    "workflow_run": "https://github.com/sp33dracerx/ercot-queue-explorer/actions/runs/49623645853",
-    "checked_at": "2026-12-15T19:09:24.739047+00:00",
-    "inspected_revision": "862e5544f300a6501bcf9be2748fb0f2631f14bb",
-    "conclusion": "success",
-    "runtime_status": "partial",
-    "domain_checkpoint_fresh": true,
-    "harness_pin": "183a5548be3ff19f653e51836e722d5423067700",
-    "harness_tests": 15,
-    "main_behavior_tests": 24,
-    "verification": "Actual deployed logs, pinned workflow and repository-specific VERIFIED_PUBLICATION receipt inspected; separate from engineering/live refreshes"
+    "prior_domain_commit": "9b7b5315ead0dc674fa1f50c888d43d4f7c4c93c",
+    "open_non_PR_issues": 0,
+    "dependencies": "No dependency or product-code changes this run"
   },
   "publication": {
-    "connector": "One probe denied403 integration access; stopped",
+    "connector": "One403 integration-denied probe; stopped",
     "cli": "No authenticated GitHub host",
-    "browser": "Existing signed-in session published review branch/PR; heartbeat receipt recorded separately",
-    "runtime_status_file": "Workflow-owned; engineering did not modify it"
+    "browser": "Signed-in session published timing documentation on review branch; heartbeat receipt recorded separately",
+    "runtime_status_file": "Workflow-owned; untouched"
   },
   "unresolved_gaps": [
     "Authenticated API calls and token renewal unverified; credentials absent",
-    "Queue Explorer hosted/browser QA unfinished",
-    "Locational-map website feed excluded after404",
+    "Hosted/browser Queue Explorer QA unfinished; no public deployment identified",
+    "Locational-map website feed remains excluded after404",
     "External regulatory/plant/weather sources remain guides"
   ],
   "lessons": [
-    "Fetch/check time is not measurement or source publication time.",
-    "Mocked tests/offline captured-byte replay are not live integration validation.",
-    "Review new policy choices without self-approval; preserve main product behavior pending review.",
-    "Historical personal identities remain in Git history; no rewrite or restored credits."
+    "Raw-source measurement/publication/retrieval times remain distinct.",
+    "Offline captured-byte replay and mocked tests are not live integration validation.",
+    "Small noisy timing samples do not establish a production latency guarantee.",
+    "Historical identities remain in Git history; no rewrite or restored personal credits."
   ],
-  "next_task": "Check the official listing for a new distinct GIS month; preserve prior histories and reconcile unique INR identifiers/signed MW on rollover. Hosted/browser QA needs an available deployment."
+  "next_task": "Check the official catalog for the next distinct GIS month;on rollover retain prior histories and reconcile unique INR identifiers and signed MW."
 }
