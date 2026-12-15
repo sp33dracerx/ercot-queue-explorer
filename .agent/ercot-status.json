@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "checked_at": "2026-12-15T15:32:28.618261+00:00",
+  "status": "partial",
+  "inspected_revision": "7e56dc243ad9e8bb384e38e89ff6010d6b38febc",
+  "execution": "scheduled_engineering",
+  "checks": [
+    "refresh.py succeeded: no substantive snapshot change; 1745 Large Gen records; 449262.12 signed MW; all history unchanged",
+    "16 Python tests passed: streaming cap, unique INR, signed MW, 1900 placeholders, milestones and snapshot reconciliation",
+    "node --check app.js and node tests/test_changes_ui.js passed; fixture is not hosted/browser QA",
+    "Two official XLSX archives inspected with bounded reads; no parser behavior changed",
+    "AGENTS.md, MAINTENANCE.md and shared .agent/README.md recovered; no open issues"
+  ],
+  "source_freshness": {
+    "catalog_url": "https://www.ercot.com/misapp/servlets/IceDocListJsonWS?reportTypeId=15933",
+    "fetch_check_started_at": "2026-12-15T15:31:48.108499+00:00",
+    "workbooks": [
+      {
+        "report": "GIS_Report_November2026",
+        "published": "2026-12-01T14:18:56-06:00",
+        "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1305373207",
+        "sha256": "1bb79a0e6b9f281cff8ac873fefc0ee03289fc592a4aabd022735e63652f37c3",
+        "compressed_bytes": 668667,
+        "members": 61,
+        "expanded_bytes": 2688764,
+        "largest_member_bytes": 1792615
+      },
+      {
+        "report": "GIS_Report_October2026",
+        "published": "2026-11-02T15:02:48-06:00",
+        "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1293955078",
+        "sha256": "d0b05cb6ed7420bdbc7cf45eef6e141e7238a7ef509ea1cb311a9a72a05b4cbf",
+        "compressed_bytes": 669942,
+        "members": 60,
+        "expanded_bytes": 2696929,
+        "largest_member_bytes": 1782778
+      }
+    ],
+    "population": "Large Gen only; Small Gen excluded. Signed MW retains zero/negative adjustments.",
+    "interpretation": "Monthly snapshots; publication/fetch are not outcome dates. Absence is not cancellation; synchronization approval is not operation; projected COD remains projected."
+  },
+  "evidence": {
+    "actions_run": "https://github.com/sp33dracerx/ercot-queue-explorer/actions/runs/49566893442",
+    "actions_conclusion": "success",
+    "runtime_status": "partial; missing domain checkpoint; new heartbeat not yet consumed",
+    "harness_pin": "59172bf8c21cb7f08208c54185faa1b2a353dab0",
+    "runtime_file": "reserved for Actions; untouched",
+    "dependencies": "Existing pinned requirements; no changes"
+  },
+  "publication": {
+    "connector": "One write probe denied 403 integration access",
+    "cli": "No authenticated host",
+    "browser": "Signed-in owner session; commit and remote-byte receipt recorded separately"
+  },
+  "graph": {
+    "recover": "passed",
+    "refresh": "passed",
+    "tests": "passed",
+    "publish": "verify independently after commit"
+  },
+  "unresolved_gaps": [
+    "XLSX expansion not bounded by decoded HTTP download cap",
+    "Hosted/browser UI QA unfinished",
+    "Authenticated report calls and token renewal unverified; credentials absent",
+    "External regulatory/plant/weather sources remain guides"
+  ],
+  "lessons": [
+    "Observed archives are about 2.7 MB expanded; this calibrates future limits but does not establish archive safety.",
+    "Check time is not source freshness. Offline tests are not live validation.",
+    "Historical identities remain in Git history; no rewrite. No personal credits restored."
+  ],
+  "next_task": "Implement and test bounded XLSX member-count/expanded-size preflight before openpyxl; calibrate against recorded live metadata and rerun both real workbook parses without changing snapshots."
+}
