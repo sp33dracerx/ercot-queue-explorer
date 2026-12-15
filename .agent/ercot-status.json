@@ -1,20 +1,22 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-15T17:24:26.948029+00:00",
+  "checked_at": "2026-12-15T17:28:25.516795+00:00",
   "status": "partial",
-  "inspected_revision": "009ffe43b2a1bd87d8cfbe92549bb5a532136980",
+  "inspected_revision": "320d50f015df4556e5a33d7577d7eab8fa18833e",
   "execution": "scheduled_engineering",
   "graph": {
     "recover": "passed",
-    "repair_and_verify": "passed",
-    "publish": "independently verify submitted file bytes; receipts outside this file"
+    "repair_and_live_verify": "passed",
+    "published_code_and_prior_checkpoint": "remote bytes matched tested files",
+    "deployed_runtime": "success; actual logs and runtime bytes verified; domain remains partial"
   },
   "checks": [
     "24 Python tests passed, including all eight archive-admission regressions",
     "node --check app.js and Changes fixture passed; local fixture is not hosted/browser QA",
     "Official GIS refresh succeeded twice, including instrumented raw-byte provenance; no substantive snapshot or history change",
     "1745 current Large Gen rows; 449262.12 signed MW; prior months preserved",
-    "git diff --check passed"
+    "git diff --check passed",
+    "Manual GitHub Actions verification passed 13 harness tests and all repository behavior checks; published runtime bytes verified"
   ],
   "source_freshness": {
     "catalog": "https://www.ercot.com/misapp/servlets/IceDocListJsonWS?reportTypeId=15933",
@@ -69,22 +71,28 @@
     "prior_domain_commit": "009ffe43b2a1bd87d8cfbe92549bb5a532136980"
   },
   "github_actions": {
-    "workflow_run": "https://github.com/sp33dracerx/ercot-queue-explorer/actions/runs/49585535510",
+    "workflow_run": "https://github.com/sp33dracerx/ercot-queue-explorer/actions/runs/49602473709",
     "conclusion": "success",
+    "checked_at": "2026-12-15T17:27:20.425294+00:00",
+    "inspected_revision": "7f2026f107cca87e6db68c159b9c2086af1f4ce9",
+    "published_runtime_commit": "320d50f015df4556e5a33d7577d7eab8fa18833e",
+    "harness_pin": "e3355f187accbe4a8279dc26b7b28221a5ebe706",
+    "harness_tests": 13,
+    "behavior_tests": 24,
     "domain_checkpoint_fresh": true,
     "runtime_status": "partial",
-    "harness_pin": "e3355f187accbe4a8279dc26b7b28221a5ebe706",
-    "note": "Latest report is valid/fresh but partial and predates the archive guard. Manual dispatch planned after publication; inspect its actual run before claiming CI validation. runtime-status.json remains workflow-owned.",
-    "latest_observed_run_predates_current_fix": true
+    "publication_evidence": "Repository-specific VERIFIED_PUBLICATION log line and independently fetched runtime JSON; harness simulated fixture receipt excluded",
+    "note": "Manual dispatch verified deployed code; Actions does not refresh domain data. runtime-status.json untouched by engineering."
   },
   "publication": {
     "connector": "403 integration denial on one probe; stopped",
     "cli": "No authenticated GitHub host",
-    "browser": "Signed-in owner session recovered; submitted files require independent remote verification",
+    "browser": "Engineering files verified byte-for-byte; workflow published its own runtime state; final heartbeat receipt is recorded separately.",
     "prior_verified_commits": {
       "mcp": "64525c21741f489813ba59b4d2b9fbbd0feba4a8",
       "queue": "009ffe43b2a1bd87d8cfbe92549bb5a532136980"
-    }
+    },
+    "prior_verified_engineering_commit": "7f2026f107cca87e6db68c159b9c2086af1f4ce9"
   },
   "unresolved_gaps": [
     "Authenticated API calls and token renewal unverified; credentials absent",
@@ -112,5 +120,5 @@
     "limits_note": "Central-directory admission limits, not a bound on XML object memory/CPU or a sandbox",
     "acceptance": "Reject before parser invocation; exact boundaries admit; both real monthly source snapshots remain unchanged"
   },
-  "next_task": "Verify the dispatched Actions run executes all 24 queue tests and publishes the fresh domain checkpoint; hosted/browser QA remains pending a public deployment (has_pages=false, no homepage)."
+  "next_task": "Check the official GIS listing for a new distinct report month; on rollover retain prior histories and reconcile unique INR identifiers and signed MW. Hosted QA awaits an available public deployment."
 }
