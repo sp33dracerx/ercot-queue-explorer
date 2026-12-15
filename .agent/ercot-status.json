@@ -1,22 +1,19 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-15T17:28:25.516795+00:00",
+  "checked_at": "2026-12-15T18:24:49.929294+00:00",
   "status": "partial",
-  "inspected_revision": "320d50f015df4556e5a33d7577d7eab8fa18833e",
+  "inspected_revision": "85bb24b5156e6e66855b3636d8fba84135627577",
   "execution": "scheduled_engineering",
   "graph": {
     "recover": "passed",
-    "repair_and_live_verify": "passed",
-    "published_code_and_prior_checkpoint": "remote bytes matched tested files",
-    "deployed_runtime": "success; actual logs and runtime bytes verified; domain remains partial"
+    "source_refresh_tests_and_measurement": "passed",
+    "publish": "verify final heartbeat commit bytes independently"
   },
   "checks": [
-    "24 Python tests passed, including all eight archive-admission regressions",
-    "node --check app.js and Changes fixture passed; local fixture is not hosted/browser QA",
-    "Official GIS refresh succeeded twice, including instrumented raw-byte provenance; no substantive snapshot or history change",
-    "1745 current Large Gen rows; 449262.12 signed MW; prior months preserved",
-    "git diff --check passed",
-    "Manual GitHub Actions verification passed 13 harness tests and all repository behavior checks; published runtime bytes verified"
+    "24 Python unit tests passed, including unique INR, signed MW, placeholder dates, milestone definitions, snapshot reconciliation and archive admission",
+    "node --check app.js and node tests/test_changes_ui.js passed; local fixture is not hosted/browser QA",
+    "Instrumented real refresh.py passed: no substantive snapshot change; 1745 rows and 449262.12 signed MW; all histories unchanged",
+    "git diff --check passed"
   ],
   "source_freshness": {
     "catalog": "https://www.ercot.com/misapp/servlets/IceDocListJsonWS?reportTypeId=15933",
@@ -34,31 +31,41 @@
         "sha256": "d0b05cb6ed7420bdbc7cf45eef6e141e7238a7ef509ea1cb311a9a72a05b4cbf"
       }
     ],
-    "bounded_fetches": [
+    "fetches": [
       {
         "source_url": "https://www.ercot.com/misapp/servlets/IceDocListJsonWS?reportTypeId=15933",
-        "fetch_started_at_utc": "2026-12-15T17:24:01.329231+00:00",
-        "retrieved_at_utc": "2026-12-15T17:24:05.544207+00:00",
-        "sha256": "b6c34f730ce52201baae48b06079b8ce82ff75f91bb32b01fb90e769d48c16dc",
-        "bytes": 82954
+        "fetch_started_at_utc": "2026-12-15T18:23:42.593288+00:00",
+        "retrieved_at_utc": "2026-12-15T18:23:45.972075+00:00",
+        "bytes": 82954,
+        "sha256": "b6c34f730ce52201baae48b06079b8ce82ff75f91bb32b01fb90e769d48c16dc"
       },
       {
         "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1305373207",
-        "fetch_started_at_utc": "2026-12-15T17:24:05.548081+00:00",
-        "retrieved_at_utc": "2026-12-15T17:24:05.901272+00:00",
-        "sha256": "1bb79a0e6b9f281cff8ac873fefc0ee03289fc592a4aabd022735e63652f37c3",
-        "bytes": 668667
+        "fetch_started_at_utc": "2026-12-15T18:23:45.975892+00:00",
+        "retrieved_at_utc": "2026-12-15T18:23:46.594027+00:00",
+        "bytes": 668667,
+        "sha256": "1bb79a0e6b9f281cff8ac873fefc0ee03289fc592a4aabd022735e63652f37c3"
       },
       {
         "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1293955078",
-        "fetch_started_at_utc": "2026-12-15T17:24:06.204256+00:00",
-        "retrieved_at_utc": "2026-12-15T17:24:06.669790+00:00",
-        "sha256": "d0b05cb6ed7420bdbc7cf45eef6e141e7238a7ef509ea1cb311a9a72a05b4cbf",
-        "bytes": 669942
+        "fetch_started_at_utc": "2026-12-15T18:23:46.850314+00:00",
+        "retrieved_at_utc": "2026-12-15T18:23:47.568733+00:00",
+        "bytes": 669942,
+        "sha256": "d0b05cb6ed7420bdbc7cf45eef6e141e7238a7ef509ea1cb311a9a72a05b4cbf"
       }
     ],
     "population": "Large Gen sheet only; signed MW including zero and negative adjustments. Small Gen excluded.",
     "interpretation": "Absence is not cancellation; synchronization approval is not operation; projected COD remains projected."
+  },
+  "github_actions": {
+    "workflow_run": "https://github.com/sp33dracerx/ercot-queue-explorer/actions/runs/49602473709",
+    "checked_at": "2026-12-15T17:27:20.425294+00:00",
+    "inspected_revision": "7f2026f107cca87e6db68c159b9c2086af1f4ce9",
+    "reported_status": "partial",
+    "behavior_checks": "passed; no newer run returned",
+    "product_code_unchanged_since_verified_run": true,
+    "harness_pin": "e3355f187accbe4a8279dc26b7b28221a5ebe706",
+    "note": "Existing deployed workflow/report verified; no new dispatch warranted for heartbeat-only changes. Actions is separate from engineering and does not refresh source data."
   },
   "evidence": {
     "instructions": [
@@ -66,59 +73,27 @@
       "MAINTENANCE.md",
       "infrastructure-toolkit/.agent/README.md"
     ],
+    "prior_domain_commit": "85bb24b5156e6e66855b3636d8fba84135627577",
     "open_issues": 0,
-    "dependencies": "No new dependencies; existing pinned requirements",
-    "prior_domain_commit": "009ffe43b2a1bd87d8cfbe92549bb5a532136980"
-  },
-  "github_actions": {
-    "workflow_run": "https://github.com/sp33dracerx/ercot-queue-explorer/actions/runs/49602473709",
-    "conclusion": "success",
-    "checked_at": "2026-12-15T17:27:20.425294+00:00",
-    "inspected_revision": "7f2026f107cca87e6db68c159b9c2086af1f4ce9",
-    "published_runtime_commit": "320d50f015df4556e5a33d7577d7eab8fa18833e",
-    "harness_pin": "e3355f187accbe4a8279dc26b7b28221a5ebe706",
-    "harness_tests": 13,
-    "behavior_tests": 24,
-    "domain_checkpoint_fresh": true,
-    "runtime_status": "partial",
-    "publication_evidence": "Repository-specific VERIFIED_PUBLICATION log line and independently fetched runtime JSON; harness simulated fixture receipt excluded",
-    "note": "Manual dispatch verified deployed code; Actions does not refresh domain data. runtime-status.json untouched by engineering."
+    "dependencies": "No dependency or product-code changes"
   },
   "publication": {
-    "connector": "403 integration denial on one probe; stopped",
+    "connector": "403 integration denial on one probe; no repeat",
     "cli": "No authenticated GitHub host",
-    "browser": "Engineering files verified byte-for-byte; workflow published its own runtime state; final heartbeat receipt is recorded separately.",
-    "prior_verified_commits": {
-      "mcp": "64525c21741f489813ba59b4d2b9fbbd0feba4a8",
-      "queue": "009ffe43b2a1bd87d8cfbe92549bb5a532136980"
-    },
-    "prior_verified_engineering_commit": "7f2026f107cca87e6db68c159b9c2086af1f4ce9"
+    "browser": "Use authorized signed-in session; independent receipt recorded after publication",
+    "runtime_status_file": "Workflow-owned; engineering did not modify it"
   },
   "unresolved_gaps": [
-    "Authenticated API calls and token renewal unverified; credentials absent",
-    "Queue Explorer hosted/browser QA unfinished",
-    "Map feed remains excluded after 404",
+    "Authenticated report calls and token renewal unverified; credentials absent",
+    "Hosted/browser Queue Explorer QA unfinished; no homepage and has_pages=false",
+    "Locational-map website feed remains excluded after 404",
     "External regulatory/plant/weather sources remain guides"
   ],
   "lessons": [
-    "Check time is not measurement/publication time.",
-    "Offline tests are not live integration validation.",
-    "Historical identity exposure remains in Git history; no rewrite or restored credits.",
-    "A decoded HTTP cap does not bound archive expansion; enforce archive admission separately.",
-    "Fresh passing domain checks do not prove that an older workflow run tested a newer commit.",
-    "Protect cached source facts against mutation on initial and cached return paths."
+    "Retrieval/check time is not measurement or source publication time.",
+    "Offline replay measurements and mocked tests are not live integration evidence.",
+    "No timestamp-only domain-data churn; operational freshness evidence belongs here.",
+    "Historical Git identities remain exposed in history; no rewrite, account identity change or restored credits."
   ],
-  "repair": {
-    "behavior": "Reject ZIP count/declared expansion, duplicate/unsafe member names, encryption and unsupported compression before openpyxl XML reads",
-    "limits": {
-      "compressed_bytes": 25000000,
-      "members": 512,
-      "member_expanded_bytes": 32000000,
-      "total_expanded_bytes": 64000000
-    },
-    "calibration": "Official October/November 2026: 60/61 members, under 2.7 MB expanded",
-    "limits_note": "Central-directory admission limits, not a bound on XML object memory/CPU or a sandbox",
-    "acceptance": "Reject before parser invocation; exact boundaries admit; both real monthly source snapshots remain unchanged"
-  },
-  "next_task": "Check the official GIS listing for a new distinct report month; on rollover retain prior histories and reconcile unique INR identifiers and signed MW. Hosted QA awaits an available public deployment."
+  "next_task": "Check the next official GIS listing for a distinct newer month; retain both source histories and reconcile signed MW/unique INR on rollover. Browser QA requires an available public deployment."
 }
