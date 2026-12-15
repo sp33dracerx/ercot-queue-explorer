@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-15T23:30:37.403403+00:00",
+  "checked_at": "2026-12-15T23:34:45.382585+00:00",
   "status": "partial",
-  "inspected_revision": "597a15634b9b964f91312f58c34ca658c1c2f63c",
+  "inspected_revision": "cd59cd01a56bcee02a1a8dfc2281a26f3584a30e",
   "execution": "scheduled_engineering",
   "graph": {
     "recover": "passed",
@@ -13,7 +13,8 @@
     "24 unit tests passed:unique INR,signed MW,1900 placeholders,milestones,snapshot reconciliation and archive admission",
     "node --check app.js and Changes rendering fixture passed;not hosted/browser QA",
     "Instrumented refresh.py passed:November/October unchanged;1745 current Large Gen rows,449262.12 signed MW;all source histories preserved",
-    "All product/data bytes match current GitHub blob hashes"
+    "All product/data bytes match current GitHub blob hashes",
+    "Manually dispatched deployed runtime passed17 harness rejection tests and repository behavior checks; published runtime bytes independently verified"
   ],
   "source_freshness": {
     "catalog": "https://www.ercot.com/misapp/servlets/IceDocListJsonWS?reportTypeId=15933",
@@ -59,20 +60,18 @@
     "interpretation": "Absence is not cancellation;synchronization approval is not operation;projected COD remains projected."
   },
   "github_actions": {
-    "workflow_run": "https://github.com/sp33dracerx/ercot-queue-explorer/actions/runs/49648573016",
-    "checked_at": "2026-12-15T21:12:31.244574+00:00",
-    "inspected_revision": "0cfd2b7b0c3b2499defda392db4b3ca8edd01f57",
+    "workflow_run": "https://github.com/sp33dracerx/ercot-queue-explorer/actions/runs/49674888625",
+    "checked_at": "2026-12-15T23:33:37.763085+00:00",
+    "inspected_revision": "c6a04e4a62dc2943e3ef7e61612ec3c06dfa1124",
     "conclusion": "success",
     "runtime_status": "partial",
     "domain_checkpoint_fresh": true,
     "harness_pin": "267e7a486c53603aa1c9cbd7271f7582d213281e",
     "harness_tests": 17,
     "main_behavior_tests": 24,
-    "published_runtime_commit": "c86134565148f2fa3f2a54699537ab775f84efb4",
-    "verification": "Fresh deployed workflow/runtime bytes and latest run listing inspected. Workflows active; latest returned runs are successful push events at21:12UTC; no newer run returned. Manual dispatch will be attempted after domain publication; receipt saved separately.",
-    "note": "GitHub Actions execution is separate from engineering and does not refresh domain sources. runtime-status.json is untouched.",
-    "runtime_report_age_seconds": 8286,
-    "runtime_report_over_two_hours_old": true
+    "published_runtime_commit": "cd59cd01a56bcee02a1a8dfc2281a26f3584a30e",
+    "verification": "Actual job logs, current remote runtime bytes at the VERIFIED_PUBLICATION commit, and inspected domain revision agree. Manual workflow dispatch succeeded; scheduled hourly delivery remains unverified.",
+    "note": "Actions execution is separate from engineering and does not refresh domain data. runtime-status.json remains workflow-owned."
   },
   "evidence": {
     "instructions": [
@@ -87,7 +86,8 @@
     "credentials_present": {
       "ERCOT_SUBSCRIPTION_KEY": false,
       "ERCOT_ID_TOKEN": false
-    }
+    },
+    "initial_inspected_revision": "597a15634b9b964f91312f58c34ca658c1c2f63c"
   },
   "publication": {
     "connector": "One concrete SHA-checked MCP status update denied403 integration access; no repeated denied writes",
@@ -100,7 +100,7 @@
     "Queue Explorer hosted/browser QA unfinished; no homepage and has_pages=false",
     "Locational-map website feed remains excluded after404",
     "External regulatory/plant/weather sources remain guides",
-    "Latest observed Actions runtime report exceeds two hours; hourly scheduler liveness not established by active workflow state"
+    "Scheduled hourly Actions delivery remains unverified; manual dispatch restored fresh runtime evidence"
   ],
   "lessons": [
     "Measurement, publication, retrieval and check times have separate meanings.",
@@ -108,5 +108,5 @@
     "Active workflow state and historical push success do not establish hourly scheduler liveness.",
     "Historical identity exposure remains in Git history; no rewrite or restored credits."
   ],
-  "next_task": "Check the next official GIS catalog for a distinct newer month;on rollover retain prior histories and reconcile unique INR identifiers and signed MW."
+  "next_task": "Inspect next scheduled Actions event for delivery and current checkpoint consumption; if absent, investigate scheduler evidence without treating manual dispatch as proof of hourly delivery."
 }
