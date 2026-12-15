@@ -1,19 +1,19 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-15T22:32:39.855672+00:00",
+  "checked_at": "2026-12-15T23:30:37.403403+00:00",
   "status": "partial",
-  "inspected_revision": "3a63acf75975eb695d58adc1a9b631647efca4a3",
+  "inspected_revision": "597a15634b9b964f91312f58c34ca658c1c2f63c",
   "execution": "scheduled_engineering",
   "graph": {
     "recover": "passed",
     "official_refresh_and_tests": "passed",
-    "publish": "Verify remote commit and bytes after submission; receipt saved separately"
+    "publish": "Verify remote commit and exact bytes after submission; receipt saved separately"
   },
   "checks": [
-    "24 Python tests passed:unique INR,signed MW,1900 placeholders,milestones,snapshot reconciliation and archive admission",
-    "node --check app.js and Changes rendering fixture passed;this is not hosted/browser QA",
-    "Instrumented official refresh.py passed:November/October unchanged;1745 current Large Gen rows and449262.12 signed MW;all source histories preserved",
-    "Connector baseline blob-hash comparison: no product/data differences except local refresh ledger"
+    "24 unit tests passed:unique INR,signed MW,1900 placeholders,milestones,snapshot reconciliation and archive admission",
+    "node --check app.js and Changes rendering fixture passed;not hosted/browser QA",
+    "Instrumented refresh.py passed:November/October unchanged;1745 current Large Gen rows,449262.12 signed MW;all source histories preserved",
+    "All product/data bytes match current GitHub blob hashes"
   ],
   "source_freshness": {
     "catalog": "https://www.ercot.com/misapp/servlets/IceDocListJsonWS?reportTypeId=15933",
@@ -31,10 +31,32 @@
         "sha256": "d0b05cb6ed7420bdbc7cf45eef6e141e7238a7ef509ea1cb311a9a72a05b4cbf"
       }
     ],
-    "fetches": [],
+    "fetches": [
+      {
+        "source_url": "https://www.ercot.com/misapp/servlets/IceDocListJsonWS?reportTypeId=15933",
+        "fetch_started_at_utc": "2026-12-15T23:29:19.487596+00:00",
+        "sha256": "b6c34f730ce52201baae48b06079b8ce82ff75f91bb32b01fb90e769d48c16dc",
+        "bytes": 82954,
+        "retrieved_at_utc": "2026-12-15T23:29:24.438338+00:00",
+        "source_time_fields": {}
+      },
+      {
+        "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1305373207",
+        "fetch_started_at_utc": "2026-12-15T23:29:24.448464+00:00",
+        "sha256": "1bb79a0e6b9f281cff8ac873fefc0ee03289fc592a4aabd022735e63652f37c3",
+        "bytes": 668667,
+        "retrieved_at_utc": "2026-12-15T23:29:24.818922+00:00"
+      },
+      {
+        "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1293955078",
+        "fetch_started_at_utc": "2026-12-15T23:29:25.154641+00:00",
+        "sha256": "d0b05cb6ed7420bdbc7cf45eef6e141e7238a7ef509ea1cb311a9a72a05b4cbf",
+        "bytes": 669942,
+        "retrieved_at_utc": "2026-12-15T23:29:25.744158+00:00"
+      }
+    ],
     "population": "Large Gen sheet only; signed MW including zero and negative adjustments. Small Gen excluded.",
-    "interpretation": "Absence is not cancellation;synchronization approval is not operation;projected COD remains projected.",
-    "fetch_note": "Actual refresh.py successfully fetched catalog and both workbooks during this invocation; exact per-request times were not instrumented. Recorded publication times and hashes are preserved; no substantive snapshot change."
+    "interpretation": "Absence is not cancellation;synchronization approval is not operation;projected COD remains projected."
   },
   "github_actions": {
     "workflow_run": "https://github.com/sp33dracerx/ercot-queue-explorer/actions/runs/49648573016",
@@ -47,8 +69,10 @@
     "harness_tests": 17,
     "main_behavior_tests": 24,
     "published_runtime_commit": "c86134565148f2fa3f2a54699537ab775f84efb4",
-    "verification": "Fresh workflow/runtime files and latest run listing agree; no newer run returned. Prior job-log receipt is historical, not rerun this invocation.",
-    "note": "GitHub Actions execution is separate from engineering and does not refresh domain sources. runtime-status.json is untouched."
+    "verification": "Fresh deployed workflow/runtime bytes and latest run listing inspected. Workflows active; latest returned runs are successful push events at21:12UTC; no newer run returned. Manual dispatch will be attempted after domain publication; receipt saved separately.",
+    "note": "GitHub Actions execution is separate from engineering and does not refresh domain sources. runtime-status.json is untouched.",
+    "runtime_report_age_seconds": 8286,
+    "runtime_report_over_two_hours_old": true
   },
   "evidence": {
     "instructions": [
@@ -56,32 +80,33 @@
       "MAINTENANCE.md",
       "infrastructure-toolkit/.agent/README.md"
     ],
-    "prior_domain_revision": "c86134565148f2fa3f2a54699537ab775f84efb4",
+    "prior_domain_revision": "597a15634b9b964f91312f58c34ca658c1c2f63c",
     "open_non_PR_issues": 0,
-    "dependencies": "Existing pinned dependencies installed; no dependency or product code changes",
-    "recovery": "Fresh GitHub connector files at inspected revision; direct Git TLS validation failed twice and was not weakened",
+    "dependencies": "Existing pinned dependencies available; no product-code or dependency changes",
+    "recovery": "Fresh authoritative GitHub tree; reused local bytes verified against current blob SHA; missing ledger fetched at inspected revision.",
     "credentials_present": {
       "ERCOT_SUBSCRIPTION_KEY": false,
       "ERCOT_ID_TOKEN": false
     }
   },
   "publication": {
-    "connector": "One SHA-checked MCP status update returned403 integration denial; no repeated denied writes",
+    "connector": "One concrete SHA-checked MCP status update denied403 integration access; no repeated denied writes",
     "cli": "No authenticated GitHub host",
-    "browser": "Authorized signed-in browser fallback; commit and bytes verified separately after upload",
-    "runtime_status_file": "Workflow-owned; untouched"
+    "browser": "Authorized signed-in fallback; publication receipt verified separately after upload",
+    "runtime_status_file": "Workflow-owned; untouched by engineering"
   },
   "unresolved_gaps": [
     "Authenticated API calls and token renewal unverified; required credentials absent",
     "Queue Explorer hosted/browser QA unfinished; no homepage and has_pages=false",
     "Locational-map website feed remains excluded after404",
-    "External regulatory/plant/weather sources remain guides"
+    "External regulatory/plant/weather sources remain guides",
+    "Latest observed Actions runtime report exceeds two hours; hourly scheduler liveness not established by active workflow state"
   ],
   "lessons": [
-    "Source measurement/publication/fetch times are separate from this check time.",
-    "Offline tests and captured-byte replay do not establish live integration.",
-    "Preserve passed proposal checks when its code is unchanged; do not manufacture feature or source-data churn.",
-    "Historical identities remain in Git history; no rewrite or restored personal credits."
+    "Measurement, publication, retrieval and check times have separate meanings.",
+    "Offline tests do not establish live integration.",
+    "Active workflow state and historical push success do not establish hourly scheduler liveness.",
+    "Historical identity exposure remains in Git history; no rewrite or restored credits."
   ],
   "next_task": "Check the next official GIS catalog for a distinct newer month;on rollover retain prior histories and reconcile unique INR identifiers and signed MW."
 }
