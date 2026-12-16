@@ -1,3 +1,44 @@
+# Public hosting checkpoint: 2026-12-16 UTC
+
+Enabled GitHub Pages branch publication from `main` and the repository root,
+using the existing public static application. HTTPS is enforced by the default
+GitHub Pages domain. No application code, dependency, credential, account or
+repository access permission was changed.
+
+Live site: https://sp33dracerx.github.io/ercot-queue-explorer/
+
+Initial deployment: https://github.com/sp33dracerx/ercot-queue-explorer/actions/runs/49702312473
+
+Initial inspected source revision: `8c4c28761c57f1ffa20f2f476354af1cef892e56`.
+The served index.html, app.js, style.css and data/queue.json matched the checked
+repository bytes exactly. Actual desktop Chrome checks showed 1,745 records,
+449,262.12 signed MW and 192 county labels. Search for 16INR0049 returned one
+203 MW record; Castro plus Solar returned four records and 1,109.77 signed MW,
+matching a separate calculation from the source snapshot. An actual downloaded
+filtered CSV contained its header and the expected single project row.
+
+The Changes view displayed prior record 19INR0100 with zero current matches and
+the explicit absence-not-cancellation qualification. Both source workbook hashes
+and publication dates remained visible. Two exact-label automation selector
+attempts failed; using the observed control IDs verified the filters. These
+selector failures are not evidence of an application failure.
+
+Both official refresh scripts completed without substantive public catalog or
+GIS changes. All 24 Queue tests, JavaScript checks, 26 MCP tests, actual MCP
+protocol smoke and separate live upstream price smoke passed. Prior monthly
+histories and all source-data bytes were preserved. Hosting time is not source
+freshness; synchronization approval is not commercial operation and projected
+COD remains projected. Applicable ERCOT data terms still govern upstream use.
+
+Primary hosting reference: https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site
+
+Next: test a mobile viewport and another browser when supported, then monitor
+published asset hashes on meaningful data or application changes. Hourly Actions
+scheduler delivery remains a separate unresolved operational issue; a Pages
+deployment is not an ERCOT refresh or an hourly engineering run.
+
+---
+
 # Maintenance checkpoint: 2026-12-15
 
 ## Acceptance, demonstrated failure and repair

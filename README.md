@@ -2,6 +2,22 @@
 
 An independent, open-source generation and storage queue dashboard built directly from official ERCOT GIS workbooks. Original code and design. Not affiliated with ERCOT. No third-party dashboard code, datasets or probability models are included.
 
+## Live dashboard
+
+Open https://sp33dracerx.github.io/ercot-queue-explorer/.
+
+GitHub Pages serves the existing static application from `main` at the repository
+root over HTTPS. The deployed HTML, JavaScript, CSS and queue snapshot were
+verified byte-for-byte against the repository on 2026-12-16 UTC. Desktop Chrome
+checks covered data loading, exact INR search, combined county/resource filters,
+an absent-only monthly-change result, the source ledger and a real filtered CSV
+download. This is bounded browser evidence, not mobile or cross-browser coverage.
+
+Hosting does not refresh ERCOT data. The displayed report month, publication
+dates and workbook hashes identify the included snapshot; the site publication
+time does not establish new queue data or project completion. See MAINTENANCE.md
+and `.agent/ercot-status.json` for the current verification scope and handoff.
+
 ## Run
 
 Requires Python 3.12+. From this folder:
