@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-16T06:28:29.992131+00:00",
+  "checked_at": "2026-12-16T07:31:43.925527+00:00",
   "status": "partial",
-  "inspected_revision": "62f29bdab06b6925dd71dce5d07eddbc47899567",
+  "inspected_revision": "3af6d87e3e816d2fcbf0432593970a754ec09165",
   "execution": "scheduled_engineering",
   "graph": {
     "recover": "passed",
@@ -34,48 +34,58 @@
     "fetches": [
       {
         "source_url": "https://www.ercot.com/misapp/servlets/IceDocListJsonWS?reportTypeId=15933",
-        "fetch_started_at_utc": "2026-12-16T06:27:48.721066+00:00",
+        "fetch_started_at_utc": "2026-12-16T07:31:25.431741+00:00",
         "sha256": "b6c34f730ce52201baae48b06079b8ce82ff75f91bb32b01fb90e769d48c16dc",
         "bytes": 82954,
-        "retrieved_at_utc": "2026-12-16T06:27:54.412891+00:00",
+        "retrieved_at_utc": "2026-12-16T07:31:31.391393+00:00",
         "source_time_fields": {}
       },
       {
         "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1305373207",
-        "fetch_started_at_utc": "2026-12-16T06:27:54.565819+00:00",
+        "fetch_started_at_utc": "2026-12-16T07:31:31.430349+00:00",
         "sha256": "1bb79a0e6b9f281cff8ac873fefc0ee03289fc592a4aabd022735e63652f37c3",
         "bytes": 668667,
-        "retrieved_at_utc": "2026-12-16T06:27:55.078746+00:00"
+        "retrieved_at_utc": "2026-12-16T07:31:32.544917+00:00"
       },
       {
         "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1293955078",
-        "fetch_started_at_utc": "2026-12-16T06:28:00.549371+00:00",
+        "fetch_started_at_utc": "2026-12-16T07:31:34.783014+00:00",
         "sha256": "d0b05cb6ed7420bdbc7cf45eef6e141e7238a7ef509ea1cb311a9a72a05b4cbf",
         "bytes": 669942,
-        "retrieved_at_utc": "2026-12-16T06:28:05.716397+00:00"
+        "retrieved_at_utc": "2026-12-16T07:31:35.696576+00:00"
       }
     ],
     "population": "Large Gen only;signed MW includes zero and negative adjustments;Small Gen excluded",
     "interpretation": "Absence is not cancellation;synchronization approval is not operation;projected COD remains projected."
   },
   "github_actions": {
-    "workflow_run": "https://github.com/sp33dracerx/ercot-queue-explorer/actions/runs/49711194165",
-    "checked_at": "2026-12-16T03:35:24.972221+00:00",
-    "inspected_revision": "8fd611c4435a4422c8d649265f1c0ef314342ae8",
+    "workflow_run": "https://github.com/sp33dracerx/ercot-queue-explorer/actions/runs/49743288248",
+    "checked_at": "2026-12-16T07:23:45.159014+00:00",
+    "inspected_revision": "9f94214b82ba1543866ff666855e1afb1a643c86",
     "status": "partial",
     "behavior_check_exit_codes": [
       0,
       0
     ],
-    "runtime_report_age_seconds": 10385,
+    "runtime_report_age_seconds": 479,
+    "runtime_report_stale": false,
     "workflow_state": "active",
-    "scheduled_run_total": 0,
-    "latest_event": "dynamic",
+    "scheduled_run_total": 1,
+    "scheduled_event": "schedule",
+    "scheduled_run_id": 49743288248,
+    "scheduled_run_conclusion": "success",
+    "scheduled_runtime_publication_commit": "3af6d87e3e816d2fcbf0432593970a754ec09165",
+    "domain_consumption": [
+      {
+        "age_seconds": 3315.166883,
+        "domain": "ercot",
+        "fresh": true,
+        "status": "partial"
+      }
+    ],
     "harness_pin": "267e7a486c53603aa1c9cbd7271f7582d213281e",
-    "verification": "Current deployed workflow/runtime bytes inspected. Prior manual execution retained; runtime is now older than two hours. No scheduled event returned and no new Actions run claimed.",
-    "note": "Actions runtime is separate from engineering; it does not refresh domain data.",
-    "runtime_report_over_two_hours_old": false,
-    "runtime_report_stale": true
+    "verification": "First actual scheduled run verified:17 rejection tests and repository behavior checks passed; workflow log VERIFIED_PUBLICATION matches current runtime commit and blob. Prior domain checkpoint consumed as fresh/partial. One observed run does not guarantee future hourly delivery.",
+    "note": "GitHub Actions executes deterministic tests and publishes runtime state; it does not refresh domain sources or repair code."
   },
   "evidence": {
     "recovery": "Current GitHub tree and ownership verified; all reused local bytes matched current blob SHA. Missing baseline files fetched at inspected revision.",
@@ -106,7 +116,6 @@
     "Authenticated API calls and token renewal unverified; credentials absent",
     "Locational-map feed excluded after404",
     "External regulatory/plant/weather sources remain guides",
-    "No scheduled Actions run returned; active workflow state and prior manual success do not prove hourly delivery",
     "Hosted desktop Chrome checks passed;mobile and cross-browser QA remain unverified"
   ],
   "lessons": [
@@ -115,7 +124,7 @@
     "Scheduler delay/drop is documented by GitHub but is not a proven cause here.",
     "Historical identity exposure remains in Git history; no rewrite or restored personal credits."
   ],
-  "next_task": "Verify mobile and a second browser when supported; otherwise monitor hosted asset parity, official source gates and the first actual scheduled Actions event. Preserve pending independent review and source histories.",
+  "next_task": "Verify mobile and a second browser when supported; otherwise recheck official source rollover and hosted byte parity, monitor later scheduled runtime continuity, and preserve the independent-review proposal and source histories.",
   "hosting": {
     "site_url": "https://sp33dracerx.github.io/ercot-queue-explorer/",
     "deployment_run": "https://github.com/sp33dracerx/ercot-queue-explorer/actions/runs/49702312473",
@@ -168,25 +177,25 @@
     "current_asset_checks": [
       {
         "url": "https://sp33dracerx.github.io/ercot-queue-explorer/index.html",
-        "retrieved_at": "2026-12-16T06:27:32.894405+00:00",
+        "retrieved_at": "2026-12-16T07:31:15.933800+00:00",
         "sha256": "db40f746db6c68b79e50a06ad035a71490e9adfa76987ab2542ff31a4322d28a",
         "matches_current_repository": true
       },
       {
         "url": "https://sp33dracerx.github.io/ercot-queue-explorer/app.js",
-        "retrieved_at": "2026-12-16T06:27:33.048873+00:00",
+        "retrieved_at": "2026-12-16T07:31:16.084176+00:00",
         "sha256": "cfc4e55be605076a35a67822773c2c6c2855a69e1ea74c0f353e11de11c662b6",
         "matches_current_repository": true
       },
       {
         "url": "https://sp33dracerx.github.io/ercot-queue-explorer/style.css",
-        "retrieved_at": "2026-12-16T06:27:33.317063+00:00",
+        "retrieved_at": "2026-12-16T07:31:16.259534+00:00",
         "sha256": "fde5bc3b5c3160b36dbd94863db0a407762db00bf82a461edc402912ffb564fc",
         "matches_current_repository": true
       },
       {
         "url": "https://sp33dracerx.github.io/ercot-queue-explorer/data/queue.json",
-        "retrieved_at": "2026-12-16T06:27:33.756431+00:00",
+        "retrieved_at": "2026-12-16T07:31:16.895044+00:00",
         "sha256": "6c328d358b1b2b814b750587f1facdac6973fc5b9e4bd1298227353824cbceeb",
         "matches_current_repository": true
       }
