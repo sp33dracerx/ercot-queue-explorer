@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-16T00:28:35.670452+00:00",
+  "checked_at": "2026-12-16T01:26:39.912023+00:00",
   "status": "partial",
-  "inspected_revision": "71eb53b42e5c3091624e2e06782fdd2d1dd1c893",
+  "inspected_revision": "cbfded00be15dbfb2752ab12225deddddec3ae7b",
   "execution": "scheduled_engineering",
   "graph": {
     "recover": "passed",
@@ -33,25 +33,25 @@
     "fetches": [
       {
         "source_url": "https://www.ercot.com/misapp/servlets/IceDocListJsonWS?reportTypeId=15933",
-        "fetch_started_at_utc": "2026-12-16T00:27:38.829527+00:00",
+        "fetch_started_at_utc": "2026-12-16T01:25:59.625832+00:00",
         "sha256": "b6c34f730ce52201baae48b06079b8ce82ff75f91bb32b01fb90e769d48c16dc",
         "bytes": 82954,
-        "retrieved_at_utc": "2026-12-16T00:27:42.133673+00:00",
+        "retrieved_at_utc": "2026-12-16T01:26:03.808817+00:00",
         "source_time_fields": {}
       },
       {
         "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1305373207",
-        "fetch_started_at_utc": "2026-12-16T00:27:42.143179+00:00",
+        "fetch_started_at_utc": "2026-12-16T01:26:03.817778+00:00",
         "sha256": "1bb79a0e6b9f281cff8ac873fefc0ee03289fc592a4aabd022735e63652f37c3",
         "bytes": 668667,
-        "retrieved_at_utc": "2026-12-16T00:27:42.588723+00:00"
+        "retrieved_at_utc": "2026-12-16T01:26:04.957459+00:00"
       },
       {
         "source_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1293955078",
-        "fetch_started_at_utc": "2026-12-16T00:27:42.939928+00:00",
+        "fetch_started_at_utc": "2026-12-16T01:26:05.496481+00:00",
         "sha256": "d0b05cb6ed7420bdbc7cf45eef6e141e7238a7ef509ea1cb311a9a72a05b4cbf",
         "bytes": 669942,
-        "retrieved_at_utc": "2026-12-16T00:27:43.572040+00:00"
+        "retrieved_at_utc": "2026-12-16T01:26:05.803066+00:00"
       }
     ],
     "population": "Large Gen only;signed MW includes zero and negative adjustments;Small Gen excluded",
@@ -66,7 +66,7 @@
       0,
       0
     ],
-    "runtime_report_age_seconds": 3298,
+    "runtime_report_age_seconds": 6782,
     "workflow_state": "active",
     "scheduled_run_total": 0,
     "latest_event": "workflow_dispatch",
@@ -90,13 +90,21 @@
     "scheduler_reference": {
       "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule",
       "reviewed_at": "2026-12-16T00:28:35.670452+00:00",
-      "finding": "Default-branch cron at minute13/17 is configured; workflows active. GitHub documents delayed/dropped schedule events and60-day inactivity disablement. Cause unknown; no runtime/workflow changes."
+      "finding": "Prior reviewed GitHub documentation remains applicable; no new documentation read this invocation. Current workflow active; event=schedule total_count0. No cron or permission change justified."
+    },
+    "platform_status": {
+      "source_url": "https://www.githubstatus.com/api/v2/summary.json",
+      "observed_at_utc": "2026-12-16T01:26:40.207823+00:00",
+      "page_updated_at": "2026-12-15T23:57:34.071Z",
+      "actions_status": "operational",
+      "reported_active_incidents": 0,
+      "interpretation": "Aggregate status counterevidence only; does not establish scheduler health for these repositories or root cause."
     }
   },
   "publication": {
-    "connector": "One SHA-checked concrete status update denied403 integration access;no repeat denied writes",
+    "connector": "One concrete SHA-checked status replacement denied403 integration access;no repeated denied writes",
     "cli": "No authenticated GitHub host",
-    "browser": "Authorized signed-in fallback; final commit/byte verification stored separately",
+    "browser": "Authorized signed-in fallback; final remote commit and exact-byte receipt stored separately",
     "runtime_status_file": "Workflow-owned; untouched"
   },
   "unresolved_gaps": [
@@ -112,5 +120,5 @@
     "Scheduler delay/drop is documented by GitHub but is not a proven cause here.",
     "Historical identity exposure remains in Git history; no rewrite or restored personal credits."
   ],
-  "next_task": "Check the next scheduled Actions event and domain checkpoint consumption; if still absent, collect platform scheduling diagnostics without assuming a cron or permission change will fix it."
+  "next_task": "Inspect the next scheduled Actions event and domain checkpoint consumption; retain absent-event evidence and investigate repository-specific scheduling before changing cron or permissions."
 }
